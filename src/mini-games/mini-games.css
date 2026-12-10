@@ -1,0 +1,133 @@
+.mini-games { padding-block: 1.75rem 3rem; }
+.mini-games h1 { margin-top: 0; }
+.mini-games-selection, .mini-coding-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.mini-games-selection { margin-top: 1.5rem; }
+.mini-game-card {
+  display: flex;
+  min-height: 225px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #6c438f;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 95% 0%, #522879, transparent 70%), #211637;
+}
+.mini-game-card-law { background: radial-gradient(ellipse at 95% 0%, #543056, transparent 70%), #211637; }
+.mini-game-card:hover { border-color: #e2a8ff; }
+.mini-game-card h2 { margin: .85rem 0 .25rem; }
+.mini-game-icon { color: #e5b3ff; font: 800 2.2rem/1.1 ui-monospace, monospace; }
+.mini-game-card-law .mini-game-icon { color: #ffd5a1; }
+.mini-game-start { color: #e7c4ff; font-weight: 700; }
+.mini-game-heading, .mini-track-header { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
+.mini-game-heading > span, .mini-track-header > span { color: #d3b9eb; font-size: .86rem; }
+.mini-game-heading h1 { margin-bottom: .6rem; }
+.mini-games > h2 { margin-bottom: .35rem; }
+.mini-workbench, .mini-track-panel, .mini-case-files, .mini-court-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: #18132a;
+}
+.mini-workbench {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(65px, 28%) minmax(0, 1fr);
+  align-items: end;
+  padding: 1rem 1rem 2rem .25rem;
+  background: radial-gradient(ellipse at 72% 45%, #41226b, transparent 72%), #171127;
+}
+.mini-workbench::before { content: ''; position: absolute; inset: auto 0 0; height: 35px; border-top: 4px solid #76518f; background: #2e2045; }
+.mini-monitor { position: relative; z-index: 1; padding: .5rem; border: 2px solid #a172bd; border-radius: 13px; background: #2e2046; box-shadow: 0 10px 24px #100a22aa; }
+.mini-monitor::after { content: ''; position: absolute; inset: 100% auto auto 50%; width: 36px; height: 22px; transform: translateX(-50%); background: #9c76b7; clip-path: polygon(36% 0, 64% 0, 64% 70%, 100% 70%, 100% 100%, 0 100%, 0 70%, 36% 70%); }
+.mini-monitor-bar { display: flex; gap: .55rem; padding: 0 .3rem .4rem; align-items: center; font-size: .8rem; }
+.mini-monitor-bar > span { color: #d594ff; white-space: nowrap; }
+.mini-monitor textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 9.5rem;
+  max-height: 23rem;
+  padding: .65rem;
+  border: 1px solid #604678;
+  border-radius: 6px;
+  color: #adffd6;
+  background: #120e21;
+  font: .9rem/1.55 ui-monospace, Consolas, monospace;
+}
+.mini-programmer { position: relative; width: min(100%, 120px); height: 132px; margin-inline: auto; }
+.mini-programmer > span { position: absolute; display: block; }
+.mini-programmer-hair { z-index: 2; top: 16px; left: 18%; width: 48%; height: 39px; border-radius: 18px 22px 10px 8px; background: #302148; }
+.mini-programmer-face { z-index: 3; top: 34px; left: 37%; width: 35%; height: 31px; border-radius: 5px 8px 11px 5px; background: #ffba97; box-shadow: inset 0 -7px #d98679; }
+.mini-programmer-face::after { content: ''; position: absolute; top: 8px; right: 6px; width: 4px; height: 4px; border-radius: 50%; background: #2c2240; }
+.mini-programmer-shirt { z-index: 2; top: 64px; left: 20%; width: 46%; height: 54px; border-radius: 14px 14px 4px 4px; background: #ad71ff; box-shadow: inset -8px -7px #7944c8; }
+.mini-programmer-hand { z-index: 3; top: 82px; left: 51%; width: 46%; height: 15px; border-radius: 9px; background: linear-gradient(90deg, #8650d5 70%, #ffba97 70%); transform-origin: left center; }
+.mini-programmer-chair { top: 72px; left: 9%; width: 47%; height: 60px; border-left: 9px solid #746085; border-bottom: 10px solid #746085; border-radius: 5px 0 0 12px; }
+.is-typing .mini-programmer-hand,
+.mini-workbench:has(textarea:focus) .mini-programmer-hand { animation: mini-type 220ms ease-in-out infinite alternate; }
+@keyframes mini-type { to { transform: rotate(12deg); } }
+.mini-track-panel { grid-area: 1 / 2 / span 2; padding: .85rem; }
+.mini-track-header h2, .mini-case-files h2, .mini-court-dialogue h2 { margin-bottom: .55rem; font-size: 1.1rem; }
+.mini-track { overflow: hidden; border: 1px solid #634a84; border-radius: 10px; background: #281c48; }
+.mini-track-city { height: 36px; background: repeating-linear-gradient(90deg, #453463 0 12px, transparent 12px 19px, #3c2b5b 19px 32px, transparent 32px 36px); clip-path: polygon(0 68%, 11% 68%, 11% 23%, 26% 23%, 26% 48%, 37% 48%, 37% 8%, 53% 8%, 53% 55%, 69% 55%, 69% 33%, 86% 33%, 86% 62%, 100% 62%, 100% 100%, 0 100%); }
+.mini-road { position: relative; background: #211b32; border-top: 3px solid #9c6edc; }
+.mini-road-cells { display: grid; }
+.mini-road-cell { display: grid; justify-items: center; align-items: end; min-height: 76px; padding-bottom: .3rem; border-right: 1px dashed #7b639a; color: #d7c6ec; font-size: .69rem; }
+.mini-road-cell:last-child { border-right: 0; background: #8d5be131; }
+.mini-car { position: absolute; top: 35px; width: min(10%, 44px); height: 13px; transform: translateX(-50%); transition: left 330ms ease-in-out; border-radius: 7px 8px 4px 4px; background: #ec9aff; box-shadow: 0 0 12px #d787fa; }
+.mini-car::before { content: ''; position: absolute; inset: -8px 20% 11px 25%; border-radius: 8px 9px 0 0; background: #d0adff; }
+.mini-car::after { content: ''; position: absolute; inset: auto 12% -4px; height: 8px; background: radial-gradient(circle at 13% 50%, #1a1431 0 3px, transparent 3.5px), radial-gradient(circle at 87% 50%, #1a1431 0 3px, transparent 3.5px); }
+.mini-car.is-stopped { box-shadow: -2px 0 6px #ff8baf, 0 0 12px #d787fa; }
+.mini-game-status { margin: .6rem 0 0; font-size: .92rem; }
+.mini-game-status.mini-win { color: #a7f9c9; }
+.mini-game-controls { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem; margin-block: 1rem; }
+.mini-coding-controls { margin: 0; }
+.mini-coding-layout + .mini-rules { margin-top: 1rem; }
+.mini-rules { padding: .85rem 1rem; border: 1px solid var(--edge); border-radius: 13px; }
+.mini-rules summary { cursor: pointer; font-weight: 700; }
+.mini-rules ul { display: flex; flex-wrap: wrap; gap: .45rem 1.5rem; padding-left: 1rem; margin-bottom: .6rem; }
+.mini-rules p { margin: 0; }
+.mini-rules code { color: #adffd6; }
+.mini-case-files, .mini-court-dialogue { padding: 1rem; }
+.mini-evidence-list { display: grid; gap: .5rem; }
+.mini-evidence { justify-content: start; gap: .75rem; padding: .6rem .8rem; background: #251b3b; border-color: #60457d; text-align: left; box-shadow: none; }
+.mini-evidence[aria-pressed='true'] { background: #493065; border-color: #d590ff; }
+.mini-evidence > span:first-child { font-size: 1.5rem; color: #e5b6fc; }
+.mini-evidence small { display: block; color: #dac5ef; font-weight: 400; }
+.mini-evidence-detail { margin-top: .75rem; padding: .75rem; border-radius: 10px; color: #2d203b; background: #f0dfc9; }
+.mini-evidence-detail h3 { margin: 0 0 .25rem; }
+.mini-evidence-detail p { margin: 0; color: inherit; }
+.mini-court-scene { position: relative; height: 155px; border-bottom: 2px solid #90698d; background: radial-gradient(ellipse at 35% 20%, #5d3663, transparent 75%), repeating-linear-gradient(90deg, #38243f 0 21%, #302039 21% 25%); }
+.mini-court-emblem { position: absolute; top: 7px; left: 34%; color: #f0bd85; font-size: 1.9rem; }
+.mini-player { position: absolute; width: 42px; height: 60px; }
+.mini-player i { display: block; width: 25px; height: 27px; margin-inline: auto; border-top: 7px solid #44334a; border-radius: 9px 9px 8px 8px; background: #ffbe9d; }
+.mini-player b { display: block; height: 36px; border-radius: 9px 9px 0 0; background: #21192e; }
+.mini-judge { top: 45px; left: 32%; }
+.mini-judge i { border-top-color: #f0d7dc; }
+.mini-lawyer { top: 66px; left: 70%; }
+.mini-lawyer b { background: #a76ce4; }
+.mini-court-bench, .mini-court-podium { position: absolute; height: 38px; border: 3px solid #aa7285; border-radius: 4px 4px 0 0; background: repeating-linear-gradient(90deg, #754a65 0 30px, #6c415c 30px 32px); }
+.mini-court-bench { top: 88px; left: 19%; width: 39%; }
+.mini-court-podium { top: 109px; left: 68%; width: 17%; }
+.mini-court-dialogue p { margin: 0; }
+.mini-law-form label { width: min(100%, 320px); }
+.mini-law-form select { display: block; margin-top: .3rem; }
+@media (max-width: 850px) {
+  .mobile-nav a { flex: 1; min-width: 0; }
+}
+@media (max-width: 700px) {
+  .mini-games-selection, .mini-coding-layout { grid-template-columns: 1fr; }
+  .mini-game-card { min-height: 195px; }
+  .mini-workbench { grid-template-columns: minmax(58px, 23%) minmax(0, 1fr); }
+  .mini-track-panel { grid-area: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-car { transition: none; }
+  .is-typing .mini-programmer-hand,
+  .mini-workbench:has(textarea:focus) .mini-programmer-hand { animation: none; }
+}

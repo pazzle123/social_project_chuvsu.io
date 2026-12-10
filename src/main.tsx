@@ -6,11 +6,12 @@ import {createRoot} from 'react-dom/client';
 import {BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer} from 'recharts';
 import {directions} from './data';
 import './style.css';
+import {MiniGames} from './mini-games/MiniGames';
 
 type Profile={name:string,results:Record<string,number>};
 type Cart=Record<string,number>;
 const money=(n:number)=>n.toLocaleString('ru-RU')+' ₽';
-const links=[['/','Главная'],['/catalog','Направления'],['/theory','Теория'],['/interactive','Интерактив'],['/merch','Мерч'],['/profile','Профиль']];
+const links=[['/','Главная'],['/catalog','Направления'],['/theory','Теория'],['/interactive','Интерактив'],['/mini-games','Мини-игры'],['/merch','Мерч'],['/profile','Профиль']];
 const goods=[['Шоппер',1290,'bag'],['Кружка',790,'mug'],['Блокнот',590,'book'],['Набор стикеров',390,'stickers']] as const;
 const cost=(key:string)=>goods.find(([name])=>name===key)?.[1]??4990;
 async function api(path:string,body?:object) {
@@ -55,6 +56,9 @@ function App(){
     content=<section className="wrap section"><a className="back" href="#/catalog">Все направления</a><div className="theory"><div><span className="eyebrow">{role}</span><h1>{title}</h1><p>{theory}</p></div><img src={import.meta.env.BASE_URL + 'theory.png'} alt=""/></div><div className="theory-grid"><ol className="road">{['Познакомиться с профессией',first,middle,last,'Пройти тест и практику'].map(step=><li key={step}>{step}</li>)}</ol><div>{[['Чем занимается специалист',theory],['С чего начать',first],['Какие навыки развивать',middle],['Что попробовать на практике',direction[6]]].map(([heading,body])=><article className="panel" key={heading}><h2>{heading}</h2><p>{body.charAt(0).toUpperCase()+body.slice(1)}</p></article>)}<div className="actions panel"><a className="button" href={'#/practice/'+(id+1)}>Перейти к интерактиву</a></div></div></div></section>;
   }else if(route.startsWith('/practice/')&&direction){
     content=<Practice key={id} id={id} save={profile?async score=>setProfile(await api('result',{id,score})):undefined}/>;
+  }else if(route==='/mini-games' || route==='/mini-games/programmer' || route==='/mini-games/lawyer'){
+    const role = route.endsWith('/programmer') ? 'programmer' : route.endsWith('/lawyer') ? 'lawyer' : undefined;
+    content=<MiniGames role={role}/>;
   }else if(route==='/merch'){
     content=<section className="wrap section"><div className="shop"><div><h1>Официальный мерч проекта <em>ШколоТА</em></h1><p>Фирменное худи и аксессуары.</p></div><div className={'product '+(color==='Белый'?'white':'black')} role="img" aria-label={color+' худи с логотипом ШколоТА'}/><div className="panel"><h2>Худи «ШколоТА»</h2><p>Фирменный компас и фиолетовая волна.</p><p className="price">{money(4990)}</p><label>Цвет<select value={color} onChange={e=>{setColor(e.target.value);setNotice('')}}><option>Чёрный</option><option>Белый</option></select></label><label>Размер<select value={size} onChange={e=>setSize(e.target.value)}>{['XS','S','M','L','XL'].map(s=><option key={s}>{s}</option>)}</select></label><button onClick={()=>{modify(color+' / '+size,1);setNotice('Худи добавлено в корзину.')}}>В корзину</button><p role="status">{notice}</p></div></div><h2>Коллекция <em>ШколоТА</em></h2><div className="grid collection">{goods.map(([name,price,img])=><article className="card" key={name}><img src={import.meta.env.BASE_URL + img + '.png'} alt=""/><strong>{name} ШколоТА</strong><span className="price">{money(price)}</span><button onClick={()=>modify(name,1)}>В корзину</button></article>)}</div></section>;
   }else if(route==='/cart'){
@@ -66,7 +70,7 @@ function App(){
   }else{
     content=<section className="wrap section"><h1>Страница не найдена</h1><a className="button" href="#/">На главную</a></section>;
   }
-  return <><header><div className="wrap navigation"><a href="#/" className="brand"><img src={import.meta.env.BASE_URL + 'logo.png'} alt="ШколоТА"/></a><nav aria-label="Главное меню">{links.map(([url,label])=><a key={url} href={'#'+url} aria-current={route===url?'page':undefined}>{label}</a>)}</nav><div className="nav-end"><a href="#/cart">Корзина{count?' · '+count:''}</a><a href="#/profile" className="profile">{profile?'Профиль':'Войти'}</a></div></div></header><main>{content}</main><footer><div className="wrap footer"><span>ШколоТА · Школьная траектория амбиций</span><div><a href="https://vk.com/">VK</a><a href="https://t.me/">Telegram</a><a href="https://www.tiktok.com/">TikTok</a></div></div></footer><nav className="mobile-nav" aria-label="Мобильное меню">{[['/','⌂','Главная'],['/catalog','▤','Направления'],['/interactive','▷','Уроки'],['/profile','♙','Профиль']].map(([url,icon,label])=><a key={url} href={'#'+url} aria-current={route===url?'page':undefined}><b aria-hidden="true">{icon}</b>{label}</a>)}</nav></>;
+  return <><header><div className="wrap navigation"><a href="#/" className="brand"><img src={import.meta.env.BASE_URL + 'logo.png'} alt="ШколоТА"/></a><nav aria-label="Главное меню">{links.map(([url,label])=><a key={url} href={'#'+url} aria-current={route===url || (url==='/mini-games' && route.startsWith('/mini-games/'))?'page':undefined}>{label}</a>)}</nav><div className="nav-end"><a href="#/cart">Корзина{count?' · '+count:''}</a><a href="#/profile" className="profile">{profile?'Профиль':'Войти'}</a></div></div></header><main>{content}</main><footer><div className="wrap footer"><span>ШколоТА · Школьная траектория амбиций</span><div><a href="https://vk.com/">VK</a><a href="https://t.me/">Telegram</a><a href="https://www.tiktok.com/">TikTok</a></div></div></footer><nav className="mobile-nav" aria-label="Мобильное меню">{[['/','⌂','Главная'],['/catalog','▤','Направления'],['/interactive','▷','Уроки'],['/mini-games','◇','Игры'],['/profile','♙','Профиль']].map(([url,icon,label])=><a key={url} href={'#'+url} aria-current={route===url || (url==='/mini-games' && route.startsWith('/mini-games/'))?'page':undefined}><b aria-hidden="true">{icon}</b>{label}</a>)}</nav></>;
 }
 function Practice({id,save}:{id:number,save?: (score:number)=>Promise<void>}){
   const [index,setIndex]=useState(0);
